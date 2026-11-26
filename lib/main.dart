@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'constraints/app_theme.dart';
 import 'BLoc/task/bloc/task_bloc.dart';
 import 'BLoc/task/bloc/task_event.dart';
 import 'BLoc/task/bloc/theme_cubit.dart';
+import 'constraints/app_theme.dart';
 import 'repositories/task_repository.dart';
 import 'services/dio_service.dart';
-import 'ui/screens/main_nav_screens.dart';
+import 'ui/screens/login_screen.dart';
 
 void main() {
   runApp(const TaskFlowApp());
@@ -37,7 +37,7 @@ class TaskFlowApp extends StatelessWidget {
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
             themeMode: themeMode,
-            home: const MainNavScreen(),
+            home: const LoginScreen(),
           );
         },
       ),
