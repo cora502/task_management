@@ -32,9 +32,16 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!mounted) return;
     setState(() => _isLoading = false);
 
+    final enteredText = _emailController.text.trim();
+    final displayName = enteredText.contains('@')
+        ? enteredText.split('@').first
+        : enteredText;
+
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (_) => const MainNavScreen()),
+      MaterialPageRoute(
+        builder: (_) => MainNavScreen(userName: displayName),
+      ),
     );
   }
 
@@ -82,8 +89,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                   ),
                   const SizedBox(height: 32),
-
-                  // Email / Username Field
                   TextFormField(
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
@@ -108,8 +113,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                   ),
                   const SizedBox(height: 16),
-
-                  // Password Field
                   TextFormField(
                     controller: _passwordController,
                     obscureText: _obscurePassword,
@@ -149,8 +152,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                   ),
                   const SizedBox(height: 24),
-
-                  // Login Button
                   SizedBox(
                     height: 52,
                     child: ElevatedButton(

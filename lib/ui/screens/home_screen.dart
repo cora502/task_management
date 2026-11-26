@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../constraints/app_color.dart';
 import '../../BLoc/task/bloc/task_bloc.dart';
 import '../../BLoc/task/bloc/task_event.dart';
 import '../../BLoc/task/bloc/task_state.dart';
 import '../../BLoc/task/bloc/theme_cubit.dart';
-import '../widgets/progress_banner.dart';
+import '../../constraints/app_color.dart';
 import '../widgets/task_tile.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final String userName;
+
+  const HomeScreen({
+    super.key,
+    this.userName = 'Developer',
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -21,136 +25,206 @@ class HomeScreen extends StatelessWidget {
           builder: (context, state) {
             if (state is TaskLoading) {
               return const Center(child: CircularProgressIndicator());
-            } else if (state is TaskError) {
+            }
+
+            if (state is TaskError) {
               return Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text('Error: ${state.message}'),
-                    const SizedBox(height: 12),
-                    ElevatedButton(
-                      onPressed: () =>
-                          context.read<TaskBloc>().add(FetchTasksEvent()),
-                      child: const Text('Retry'),
-                    ),
-                  ],
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(
+                        Icons.wifi_off_rounded,
+                        size: 56,
+                        color: Colors.grey,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        state.message,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 16),
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          context.read<TaskBloc>().add(FetchTasksEvent());
+                        },
+                        icon: const Icon(Icons.refresh),
+                        label: const Text('Retry'),
+                      ),
+                    ],
+                  ),
                 ),
               );
-            } else if (state is TaskLoaded) {
+            }
+
+            if (state is TaskLoaded) {
+              final tasks = state.tasks;
+              final completedCount =
+                  tasks.where((task) => task.isCompleted).length;
+              final pendingCount = tasks.length - completedCount;
+              final progress =
+                  tasks.isEmpty ? 0.0 : completedCount / tasks.length;
+
               return SingleChildScrollView(
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Header
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const CircleAvatar(
-                              radius: 22,
-                              backgroundColor: AppColors.primaryBlue,
-                              child: Icon(Icons.person, color: Colors.white),
+                            Text(
+                              'Hi, $userName',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headlineSmall
+                                  ?.copyWith(fontWeight: FontWeight.bold),
                             ),
-                            const SizedBox(width: 12),
-                            Column(
+                            const SizedBox(height: 4),
+                            Text(
+                              'Let\'s finish your tasks today',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(color: Colors.grey),
+                            ),
+                          ],
+                        ),
+                        IconButton(
+                          onPressed: () {
+                            context.read<ThemeCubit>().toggleTheme();
+                          },
+                          icon: Icon(
+                            isDark
+                                ? Icons.light_mode_rounded
+                                : Icons.dark_mode_rounded,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+
+                    // Progress Banner Card
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [
+                            AppColors.primaryBlue,
+                            AppColors.accentPurple,
+                          ],
+                        ),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
-                              children: const [
-                                Text(
-                                  'Hi, Developer',
+                              children: [
+                                const Text(
+                                  'Today\'s Progress',
                                   style: TextStyle(
+                                    color: Colors.white,
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
+                                const SizedBox(height: 6),
                                 Text(
-                                  'Let’s finish your projects today',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Colors.grey,
+                                  '$completedCount of ${tasks.length} tasks completed',
+                                  style: const TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 13,
                                   ),
                                 ),
                               ],
                             ),
-                          ],
-                        ),
-                        InkWell(
-                          borderRadius: BorderRadius.circular(12),
-                          onTap: () => context.read<ThemeCubit>().toggleTheme(),
-                          child: Container(
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Icon(
-                              isDark
-                                  ? Icons.light_mode_rounded
-                                  : Icons.dark_mode_rounded,
-                              color: isDark ? Colors.amber : AppColors.darkSlate,
+                          ),
+                          SizedBox(
+                            height: 64,
+                            width: 64,
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                CircularProgressIndicator(
+                                  value: progress,
+                                  strokeWidth: 6,
+                                  backgroundColor: Colors.white24,
+                                  valueColor:
+                                      const AlwaysStoppedAnimation<Color>(
+                                    Colors.white,
+                                  ),
+                                ),
+                                Text(
+                                  '${(progress * 100).round()}%',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 13,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 22),
-                    ProgressBanner(
-                      completedCount: state.completedCount,
-                      totalCount: state.tasks.length,
-                      completionRate: state.completionRate,
-                    ),
-                    const SizedBox(height: 22),
-                    const Text(
-                      "Today's Task",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 16),
+
+                    // Summary Cards
                     Row(
                       children: [
                         Expanded(
-                          child: _HighlightCard(
-                            title: 'Mobile App\nUI Design',
-                            subtitle: '8 Tasks • In Progress',
+                          child: _SummaryCard(
+                            title: 'Pending',
+                            count: '$pendingCount',
                             color: AppColors.primaryBlue,
-                            icon: Icons.phone_android_rounded,
+                            icon: Icons.pending_actions_rounded,
                           ),
                         ),
-                        const SizedBox(width: 14),
+                        const SizedBox(width: 12),
                         Expanded(
-                          child: _HighlightCard(
-                            title: 'Meeting with\nTeam Lead',
-                            subtitle: '03:00 PM • Zoom',
+                          child: _SummaryCard(
+                            title: 'Completed',
+                            count: '$completedCount',
                             color: AppColors.accentPurple,
-                            icon: Icons.groups_rounded,
+                            icon: Icons.check_circle_outline_rounded,
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 22),
-                    const Text(
-                      'Upcoming Tasks',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    const SizedBox(height: 24),
+
+                    // Task List Title
+                    Text(
+                      'My Tasks',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                     ),
                     const SizedBox(height: 12),
+
+                    // Task List
                     ListView.separated(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      itemCount: state.tasks.length,
+                      itemCount: tasks.length,
                       separatorBuilder: (_, __) => const SizedBox(height: 10),
                       itemBuilder: (context, index) {
-                        return TaskTile(task: state.tasks[index]);
+                        return TaskTile(task: tasks[index]);
                       },
                     ),
                   ],
                 ),
               );
             }
+
             return const SizedBox.shrink();
           },
         ),
@@ -159,15 +233,15 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-class _HighlightCard extends StatelessWidget {
+class _SummaryCard extends StatelessWidget {
   final String title;
-  final String subtitle;
+  final String count;
   final Color color;
   final IconData icon;
 
-  const _HighlightCard({
+  const _SummaryCard({
     required this.title,
-    required this.subtitle,
+    required this.count,
     required this.color,
     required this.icon,
   });
@@ -177,33 +251,29 @@ class _HighlightCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(18),
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(16),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: Colors.white24,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(icon, color: Colors.white, size: 20),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            title,
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 15,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            subtitle,
-            style: const TextStyle(color: Colors.white70, fontSize: 11),
+          Icon(icon, color: color, size: 28),
+          const SizedBox(width: 12),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                count,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: color,
+                ),
+              ),
+              Text(
+                title,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
           ),
         ],
       ),
