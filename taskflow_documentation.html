@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow App - UI/UX & Flutter Project Documentation</title>
+  <style>
+    :root {
+      --primary: #2585f4;
+      --primary-dark: #1d4ed8;
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --text: #1a1d1f;
+      --text-muted: #525866;
+      --border: #e2e8f0;
+      --code-bg: #141923;
+      --code-text: #f8fafc;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--text);
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      margin-top: 36px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    h4 {
+      font-size: 1rem;
+      color: var(--text);
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: var(--text-muted);
+    }
+
+    .pipeline-flow {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 16px;
+      border-radius: var(--radius);
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    ol, ul {
+      margin-bottom: 20px;
+      padding-left: 24px;
+      color: var(--text-muted);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    pre {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      padding: 18px;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      font-family: "Fira Code", Monaco, Consolas, "Courier New", monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    code {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+      .container {
+        padding: 20px;
+      }
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>TaskFlow App: UI/UX &amp; Flutter Project Documentation</h1>
+
+    <!-- 1. Project Overview & Steps -->
+    <h2>1. Project Summary &amp; Building Steps</h2>
+    <p>
+      <strong>TaskFlow</strong> is a simple mobile app for managing daily tasks and tracking project progress. 
+      The UI design is inspired by the <em>Task and Project Management Mobile App</em> concept on Dribbble[cite: 1].
+    </p>
+    <div class="pipeline-flow">
+      User Needs &rarr; App Screen Flow &rarr; Simple Sketch &rarr; Final UI Design &rarr; Flutter Coding
+    </div>
+    <ol>
+      <li><strong>User Needs:</strong> Students and team members need an easy place to see today's tasks, check off finished work, add new tasks, and view their weekly progress.</li>
+      <li><strong>App Screen Flow:</strong> Planning how users move between the Home screen, Analytics screen, Task Details screen, and the Add Task pop-up box.</li>
+      <li><strong>Simple Sketch (Wireframe):</strong> Drawing basic boxes for the progress card, task list, and bottom menu bar before adding colors.</li>
+      <li><strong>Final UI Design:</strong> Choosing clean blue and purple colors, rounded cards, clear fonts (Poppins), and both Light Mode and Dark Mode.</li>
+      <li><strong>Flutter Coding:</strong> Building the screens in Flutter using BLoC for app state and Dio to load sample tasks from an online API.</li>
+    </ol>
+
+    <!-- 2. How the App Connects to the API -->
+    <h2>2. How the App Talks to the API (Data Flow)</h2>
+    <p>When the user opens the app or taps a button, the Flutter UI talks to BLoC and the online API (<code>dummyjson.com/todos</code>) in this order:</p>
+    <pre><code>[User Opens App] ──► (Flutter UI) ──► [FetchTasksEvent] ──► (TaskBloc) ──► [Dio API Call]
+                                                                                │
+[Show Task List] ◄── (Update UI)  ◄── [TaskLoaded State] ◄── [JSON Data] ◄──────┘</code></pre>
+
+    <h3>App States vs. What the User Sees</h3>
+    <ul>
+      <li><strong>Button Tap (Trigger):</strong> Opening the app, tapping a checkbox, or pressing the <code>+</code> button to add a task.</li>
+      <li><strong>Loading State (<code>TaskLoading</code>):</strong> Shows a spinning loading circle while waiting for tasks from the internet.</li>
+      <li><strong>Success State (<code>TaskLoaded</code>):</strong> Shows the progress percentage ring and the list of tasks on the screen.</li>
+      <li><strong>Error State (<code>TaskError</code>):</strong> Shows an error message and a <strong>Retry</strong> button if the internet connection fails.</li>
+    </ul>
+
+    <!-- 3. User Flow -->
+    <h2>3. User Flow Diagram</h2>
+    <p>This chart shows how a user moves through every screen in the TaskFlow app.</p>
+    
+    <h3>Chart Shapes Guide</h3>
+    <ul>
+      <li><strong>Rounded Box (<code>Start / End</code>):</strong> Where the user starts or finishes an action (e.g., <code>Open App</code>).</li>
+      <li><strong>Square Box (<code>Screen</code>):</strong> A page in the app (e.g., <code>Home Screen</code>, <code>Analytics Screen</code>).</li>
+      <li><strong>Diamond (<code>Choice</code>):</strong> A decision or action the user can pick (e.g., <code>What does the user tap?</code>).</li>
+      <li><strong>Arrow (<code>Direction</code>):</strong> Shows the next screen after tapping a button.</li>
+    </ul>
+
+    <h3>TaskFlow Navigation Flow</h3>
+    <pre><code>( Open TaskFlow App )
+         │
+         ▼
+  [ Home Screen ] ───────► ( Tap Sun / Moon Icon ) ──► [ Switch Light / Dark Mode ]
+         │
+         ├───► ( Tap Checkbox ) ──────► [ Update Progress % Ring ]
+         │
+         ├───► ( Tap Task Card ) ─────► [ Task Details Screen ]
+         │
+         ├───► ( Tap '+' Button ) ────► [ Add New Task Box ] ──► [ Save to List ]
+         │
+         └───► ( Tap Analytics Tab ) ─► [ Analytics Screen (Weekly Bar Chart) ]</code></pre>
+
+    <!-- 4. Colors, Fonts & Spacing -->
+    <h2>4. App Design System (Colors &amp; Sizes)</h2>
+    <p>All colors and theme settings are saved in <code>lib/constraints/app_color.dart</code> and <code>lib/constraints/app_theme.dart</code> so the app looks clean and consistent.</p>
+
+    <div class="pipeline-flow">
+      [ Color &amp; Size Rules ] &rarr; [ Light &amp; Dark Theme ] &rarr; [ Flutter Widgets ]
+    </div>
+
+    <h4>1. Color Palette</h4>
+    <ul>
+      <li><strong>Main Brand Colors:</strong>
+        <ul>
+          <li><code>AppColors.primaryBlue</code> (<code>#2585F4</code>) &rarr; Main buttons, progress ring, and active icons.</li>
+          <li><code>AppColors.accentPurple</code> (<code>#8C52FF</code>) &rarr; Secondary cards and chart bars.</li>
+        </ul>
+      </li>
+      <li><strong>Light Mode Colors:</strong>
+        <ul>
+          <li><code>lightBackground</code> (<code>#F5F7FA</code>) &rarr; Soft light gray screen background.</li>
+          <li><code>lightSurface</code> (<code>#FFFFFF</code>) &rarr; Clean white task cards.</li>
+        </ul>
+      </li>
+      <li><strong>Dark Mode Colors:</strong>
+        <ul>
+          <li><code>darkBackground</code> (<code>#0F131A</code>) &rarr; Deep dark background for night viewing.</li>
+          <li><code>darkSurface</code> (<code>#1A202C</code>) &rarr; Dark gray task cards.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h4>2. Spacing &amp; Corner Sizes</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Style Name</th>
+          <th>Size (px)</th>
+          <th>Where It Is Used</th>
+          <th>Flutter Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Small Gap</td>
+          <td>8px</td>
+          <td>Space between title and time text</td>
+          <td><code>SizedBox(height: 8)</code></td>
+        </tr>
+        <tr>
+          <td>Medium Padding</td>
+          <td>16px</td>
+          <td>Inside task cards and highlight boxes</td>
+          <td><code>EdgeInsets.all(16)</code></td>
+        </tr>
+        <tr>
+          <td>Screen Margin</td>
+          <td>20px</td>
+          <td>Outer space around screen edges</td>
+          <td><code>EdgeInsets.all(20)</code></td>
+        </tr>
+        <tr>
+          <td>Card Corners</td>
+          <td>16px - 20px</td>
+          <td>Smooth rounded corners on all cards</td>
+          <td><code>BorderRadius.circular(16)</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 5. Design Layout to Flutter Widgets -->
+    <h2>5. Design Layout to Flutter Widget Guide</h2>
+    <p>This table shows how each visual part of the UI design is built using Flutter widgets:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>UI Design Part</th>
+          <th>Layout Direction</th>
+          <th>Flutter Widget Used</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Screen Body</strong></td>
+          <td>Top to Bottom (Vertical)</td>
+          <td><code>Column()</code> inside <code>SingleChildScrollView()</code></td>
+        </tr>
+        <tr>
+          <td><strong>Header &amp; Task Row</strong></td>
+          <td>Left to Right (Horizontal)</td>
+          <td><code>Row()</code></td>
+        </tr>
+        <tr>
+          <td><strong>Two Side-by-Side Cards</strong></td>
+          <td>Equal Width Split</td>
+          <td><code>Expanded()</code> inside a <code>Row()</code></td>
+        </tr>
+        <tr>
+          <td><strong>Upcoming Task List</strong></td>
+          <td>Vertical List with Gaps</td>
+          <td><code>ListView.separated()</code></td>
+        </tr>
+        <tr>
+          <td><strong>Completion Ring</strong></td>
+          <td>Text Layered on Circle</td>
+          <td><code>Stack()</code> + <code>CircularProgressIndicator()</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 6. Project Folder Structure & Checklist -->
+    <h2>6. Project Folder Structure &amp; Final Checklist</h2>
+    <p>The Flutter code is organized into clean folders so each file has one clear job:</p>
+    <pre><code>task_management/
+├── lib/
+│   ├── constraints/        # App colors and Light/Dark theme files
+│   ├── models/             # TaskModel to convert JSON data into Dart objects
+│   ├── services/           # DioService for internet settings and timeouts
+│   ├── repositories/       # TaskRepository to fetch tasks from DummyJSON API
+│   ├── BLoc/task/bloc/     # TaskBloc, Events, States, and ThemeCubit
+│   ├── ui/
+│   │   ├── screens/        # Home, Analytics, Task Details, and Navigation bar
+│   │   └── widgets/        # Reusable ProgressBanner and TaskTile cards
+│   └── main.dart           # App starting point and BlocProviders
+└── pubspec.yaml            # Packages: flutter_bloc, dio, google_fonts</code></pre>
+
+    <h3>Completed Feature Checklist</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" checked> <strong>UI Design Matched:</strong> Built the dark progress banner, blue/purple category cards, task list, and analytics bar chart.</li>
+      <li><input type="checkbox" checked> <strong>REST API Connected:</strong> Used <code>Dio</code> to load real sample tasks from <code>https://dummyjson.com/todos</code>.</li>
+      <li><input type="checkbox" checked> <strong>BLoC State Management:</strong> Used <code>TaskBloc</code> so checking a task updates the completion percentage right away.</li>
+      <li><input type="checkbox" checked> <strong>Add New Task Feature:</strong> Users can tap the <code>+</code> button to type and add a new task to the list.</li>
+      <li><input type="checkbox" checked> <strong>Light &amp; Dark Mode:</strong> Added <code>ThemeCubit</code> and a Sun/Moon button on the Home screen to switch themes.</li>
+      <li><input type="checkbox" checked> <strong>Loading &amp; Error Handling:</strong> Added a loading spinner and a retry button if the network fails.</li>
+    </ul>
+
+  </div>
+
+</body>
+</html>
